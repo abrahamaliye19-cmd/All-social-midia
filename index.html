@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ሁሉም ሶሻል ሚዲያ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; padding: 16px; }
+  h1 { text-align: center; margin: 12px 0 16px; font-size: 24px; }
+  #search { width: 100%; padding: 12px 16px; border-radius: 24px; border: none; font-size: 16px; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 14px; }
+  .card { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #fff; padding: 18px 8px; border-radius: 16px; font-size: 14px; font-weight: bold; }
+  .card span { font-size: 34px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<h1>ሁሉም ሶሻል ሚዲያ</h1>
+<input id="search" type="text" placeholder="ፈልግ...">
+<div class="grid" id="grid"></div>
+<script>
+const apps = [
+  { name: 'TikTok', url: 'https://www.tiktok.com', color: '#000000', icon: '🎵' },
+  { name: 'YouTube', url: 'https://www.youtube.com', color: '#ff0000', icon: '▶️' },
+  { name: 'Facebook', url: 'https://www.facebook.com', color: '#1877f2', icon: '📘' },
+  { name: 'Instagram', url: 'https://www.instagram.com', color: '#c13584', icon: '📷' },
+  { name: 'WhatsApp', url: 'https://web.whatsapp.com', color: '#25d366', icon: '💬' },
+  { name: 'Telegram', url: 'https://web.telegram.org', color: '#229ed9', icon: '✈️' },
+  { name: 'IMO', url: 'https://imo.im', color: '#0099ff', icon: '📞' },
+  { name: 'X', url: 'https://x.com', color: '#14171a', icon: '✖️' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com', color: '#0a66c2', icon: '💼' },
+  { name: 'Snapchat', url: 'https://www.snapchat.com', color: '#e6c800', icon: '👻' },
+  { name: 'Pinterest', url: 'https://www.pinterest.com', color: '#e60023', icon: '📌' },
+  { name: 'Reddit', url: 'https://www.reddit.com', color: '#ff4500', icon: '👽' },
+  { name: 'Discord', url: 'https://discord.com/app', color: '#5865f2', icon: '🎮' },
+  { name: 'Threads', url: 'https://www.threads.net', color: '#222222', icon: '🧵' },
+  { name: 'WeChat', url: 'https://www.wechat.com', color: '#07c160', icon: '🟢' }
+];
+const grid = document.getElementById('grid');
+function render(list) {
+  grid.innerHTML = '';
+  list.forEach(a => {
+    const el = document.createElement('a');
+    el.className = 'card';
+    el.href = a.url;
+    el.target = '_blank';
+    el.style.background = a.color;
+    el.innerHTML = '<span>' + a.icon + '</span>' + a.name;
+    grid.appendChild(el);
+  });
+}
+render(apps);
+document.getElementById('search').addEventListener('input', e => {
+  const q = e.target.value.toLowerCase();
+  render(apps.filter(a => a.name.toLowerCase().includes(q)));
+});
+</script>
+</body>
+</html>
